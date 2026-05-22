@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celvek - Catálogo de Cases e Hidrogel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Banner de Configuración (Solo visible en desarrollo para cargar las fotos en el navegador) -->
+    <div id="admin-config-panel" class="bg-gradient-to-r from-amber-500 to-orange-600 text-white p-4 shadow-md relative z-[9999]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-xl text-xl">
+                    <i class="fa-solid fa-gears animate-spin"></i>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-sm tracking-wide">Panel de Control Celvek (Solución de Vista Previa)</h4>
+                    <p class="text-[11px] text-orange-100 mt-0.5">Sube las fotos desde tu PC para omitir el bloqueo del navegador y ver la maqueta en vivo.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <label class="bg-white text-orange-700 hover:bg-orange-50 text-xs font-bold px-3 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-image text-sm"></i> Cargar Logo
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadAdminAsset(event, 'logo')">
+                </label>
+                <label class="bg-white text-orange-700 hover:bg-orange-50 text-xs font-bold px-3 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-mobile-screen text-sm"></i> Cargar Case Negro
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadAdminAsset(event, 'negro')">
+                </label>
+                <label class="bg-white text-orange-700 hover:bg-orange-50 text-xs font-bold px-3 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-shield-halved text-sm"></i> Cargar Case 360
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadAdminAsset(event, 'clear')">
+                </label>
+                <button onclick="toggleAdminPanel()" class="bg-orange-800/40 hover:bg-orange-800/60 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition-all" title="Ocultar este panel">
+                    Ocultar Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#061F34] text-white text-[11px] sm:text-xs py-2.5 px-4 text-center font-medium flex justify-center items-center gap-2 border-b border-[#0A3A60]/40">
+        <i class="fa-solid fa-location-dot text-[#10759A] animate-bounce"></i>
+        <span>Encuéntranos en Tacna: <strong>Calle Zela 815 - Galería Heroica Plaza, Interior A-13</strong></span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <!-- Logo Celvek Oficial de Imagen -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 flex items-center justify-center overflow-hidden rounded-xl bg-white border border-slate-100 shadow-sm p-0.5 relative">
+                    <!-- Logo oficial del negocio con respaldo SVG en caso de error -->
+                    <img src="CELVEK LOGO.jpg" 
+                         alt="Logo Celvek Oficial" 
+                         class="h-[140%] w-[140%] max-w-none object-cover object-top scale-110 translate-y-2.5"
+                         id="brand-logo-img"
+                         onerror="this.src='CELVEK%20LOGO.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('logo-svg-fallback').classList.remove('hidden');}">
+                    
+                    <div id="logo-svg-fallback" class="hidden w-full h-full">
+                        <svg viewBox="0 0 100 110" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0E3B5D" />
+                                    <stop offset="100%" stop-color="#051C2E" />
+                                </linearGradient>
+                                <linearGradient id="logoSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#B1B5BE" />
+                                    <stop offset="50%" stop-color="#F1F5F9" />
+                                    <stop offset="100%" stop-color="#717F94" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 5 C23 5, 12 28, 12 42 C12 44, 13 46, 15 46 C28 41, 40 33, 50 33 C60 33, 72 41, 85 46 C87 46, 88 44, 88 42 C88 28, 77 5, 50 5 Z" fill="url(#logoBlueGrad)" />
+                            <path d="M12 50 C12 52, 13 54, 15 54 C28 49, 40 41, 50 41 C60 41, 72 49, 85 54 C87 54, 88 52, 88 50 C88 68, 70 95, 50 95 C30 95, 12 68, 12 50 Z" fill="url(#logoSilverGrad)" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-2xl tracking-wider text-[#0E3B5D] leading-none">CELVEK</span>
+                    <span class="text-[8px] text-[#10759A] font-bold uppercase tracking-[0.18em] mt-1">Personaliza, Protege, Conecta</span>
+                </div>
+            </div>
+            
+            <a href="#cotizador" class="bg-[#0A3A60] hover:bg-[#0E4A7A] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-blue-900/10 transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="hidden sm:inline">Pedir Ahora</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-12">
+        
+        <!-- Hero Banner con Colores de la Marca -->
+        <section class="relative bg-gradient-to-r from-[#051C2E] to-[#0A3A60] text-white rounded-3xl overflow-hidden shadow-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,117,154,0.25),transparent_50%)]"></div>
+            <div class="relative z-10 flex-1 space-y-4 text-center md:text-left">
+                <span class="bg-[#10759A]/30 text-sky-200 text-xs font-bold px-3 py-1.5 rounded-full border border-[#10759A]/50 uppercase tracking-wider">CALIDAD GARANTIZADA</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+                    Personaliza, Protege y Conecta tu mundo
+                </h1>
+                <p class="text-slate-300 text-sm md:text-base max-w-lg">
+                    En Celvek diseñamos tus ideas en la mejor calidad de impresión para tu case y blindamos tu pantalla con tecnología de hidrogel de última generación.
+                </p>
+                <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                    <a href="#cases" class="bg-[#10759A] text-white font-semibold px-5 py-3 rounded-xl hover:bg-[#0b5f7e] transition-all text-sm shadow-md">Explorar Cases</a>
+                    <a href="#hidrogel" class="bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-xl hover:bg-white/25 transition-all text-sm">Ver Hidrogel</a>
+                </div>
+            </div>
+            <div class="flex-1 w-full max-w-[280px] md:max-w-xs relative flex justify-center">
+                <!-- Glowing effect behind mock phone -->
+                <div class="absolute w-48 h-48 bg-[#10759A]/30 rounded-full blur-3xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                <!-- Premium visual icon matching the logo shield -->
+                <div class="relative w-56 h-56 md:w-64 md:h-64 flex items-center justify-center bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-inner">
+                    <div class="text-center space-y-3 p-4">
+                        <i class="fa-solid fa-shield-halved text-5xl text-[#10759A] animate-pulse"></i>
+                        <h3 class="font-bold text-lg text-white">Celvek Shield</h3>
+                        <p class="text-xs text-slate-300">Protección certificada y de larga duración para tu dispositivo móvil.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Cases Personalizados -->
+        <section id="cases" class="scroll-mt-24 space-y-8">
+            <div class="text-center md:text-left max-w-2xl">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center justify-center md:justify-start gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-sky-50 text-[#0A3A60] flex items-center justify-center text-sm"><i class="fa-solid fa-mobile-screen"></i></span>
+                    Nuestras Dos Calidades de Cases
+                </h2>
+                <p class="text-slate-500 mt-2 text-sm md:text-base">Elige la protección exacta que necesitas. Conoce fotos reales de nuestras dos mejores calidades físicas de cases.</p>
+            </div>
+
+            <!-- Two qualities layout with real uploaded photos (Correct Exact Path Match) -->
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Quality 1: Case Normal (Foto Real) -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#10759A]/30 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                    
+                    <!-- Fila Superior: Foto Real del Case Normal -->
+                    <div class="bg-slate-900 h-80 relative overflow-hidden flex items-center justify-center cursor-zoom-in" onclick="openLightbox(document.getElementById('real-img-negro').src || 'BORDE NEGRO.jpeg', 'Case Normal - Borde Negro (Diseño de Batman)')">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#0A3A60]/30 to-[#051C2E]/90"></div>
+                        
+                        <!-- Fallback estilizado de fondo (Se ve si la foto aún no carga o no existe) -->
+                        <div id="fallback-negro" class="absolute inset-0 flex flex-col items-center justify-center bg-[#0a2540] text-slate-400 p-6 text-center z-0">
+                            <i class="fa-solid fa-mobile-screen text-5xl mb-3 text-[#10759A] opacity-80"></i>
+                            <span class="text-sm font-bold text-white tracking-wide">Case Borde Negro</span>
+                            <span class="text-xs text-slate-400 mt-1">Antideslizante y cómodo</span>
+                        </div>
+
+                        <!-- Real Photo de Batman/Catrina con Fade-In animado y soporte de doble codificación -->
+                        <img src="BORDE NEGRO.jpeg" 
+                             alt="Case Normal Borde Negro - Foto Real Celvek" 
+                             id="real-img-negro"
+                             class="absolute inset-0 h-full w-full object-cover object-center group-hover:scale-105 transition-all duration-500 z-10 opacity-0"
+                             onload="this.classList.remove('opacity-0'); document.getElementById('fallback-negro').classList.add('hidden');"
+                             onerror="this.src='BORDE%20NEGRO.jpeg'; this.onerror=function(){this.style.display='none'; document.getElementById('fallback-negro').classList.remove('hidden');};">
+                        
+                        <!-- Premium Interactive Hover Badge -->
+                        <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-medium py-1 px-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center gap-1.5 shadow-lg">
+                            <i class="fa-solid fa-magnifying-glass-plus text-[#10759A]"></i> Ampliar Foto
+                        </div>
+
+                        <div class="absolute top-3 left-3 bg-[#0A3A60] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md z-20 shadow-sm">
+                            Foto Real del Producto
+                        </div>
+                    </div>
+
+                    <!-- Detalles del Producto -->
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-slate-100 text-slate-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Bordes de Goma</span>
+                                <span class="text-xs text-[#0A3A60] font-semibold bg-sky-50 px-2 py-1 rounded-md">Cómodo y Ligero</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#0A3A60] transition-colors">Case Normal (Borde Negro)</h3>
+                            <p class="text-slate-500 text-sm">
+                                Su principal ventaja es el agarre cómodo y la discreción del borde. La goma TPU negra mate no cambia de color con el tiempo, disimula el polvo y amortigua caídas ligeras, dándole un marco elegante a tu diseño personalizado.
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-600 pt-1">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#10759A]"></i> Borde de goma TPU mate antideslizante</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#10759A]"></i> Trasera rígida lista para impresión UV HD</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#10759A]"></i> Perfil ultra-delgado (no aumenta el tamaño)</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium">Precio Regular</span>
+                                <span class="text-xl font-extrabold text-slate-950">S/ 35.00</span>
+                            </div>
+                            <button onclick="selectProduct('Case Normal - Borde Negro', 35)" class="bg-slate-100 hover:bg-[#0A3A60] text-[#0A3A60] hover:text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quality 2: Case 360 (Foto Real) -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#10759A]/30 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                    
+                    <!-- Fila Superior: Foto Real del Case 360 -->
+                    <div class="bg-slate-900 h-80 relative overflow-hidden flex items-center justify-center cursor-zoom-in" onclick="openLightbox(document.getElementById('real-img-clear').src || 'PROTECCION 360.jpeg', 'Protección 360 - Transparente (Diseño de Flores)')">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#10759A]/20 to-[#051C2E]/90"></div>
+                        
+                        <!-- Fallback estilizado de fondo (Se ve si la foto aún no carga o no existe) -->
+                        <div id="fallback-clear" class="absolute inset-0 flex flex-col items-center justify-center bg-[#092b3a] text-slate-400 p-6 text-center z-0">
+                            <i class="fa-solid fa-shield-halved text-5xl mb-3 text-emerald-500 opacity-80"></i>
+                            <span class="text-sm font-bold text-white tracking-wide">Case 360 Transparente</span>
+                            <span class="text-xs text-emerald-300 mt-1">Protección extrema anti-caídas</span>
+                        </div>
+
+                        <!-- Real Photo de Flores con relieve 3D, Fade-In animado y soporte de doble codificación -->
+                        <img src="PROTECCION 360.jpeg" 
+                             alt="Case 360 Transparente - Foto Real Celvek" 
+                             id="real-img-clear"
+                             class="absolute inset-0 h-full w-full object-cover object-center group-hover:scale-105 transition-all duration-500 z-10 opacity-0"
+                             onload="this.classList.remove('opacity-0'); document.getElementById('fallback-clear').classList.add('hidden');"
+                             onerror="this.src='PROTECCION%20360.jpeg'; this.onerror=function(){this.style.display='none'; document.getElementById('fallback-clear').classList.remove('hidden');};">
+                        
+                        <!-- Premium Interactive Hover Badge -->
+                        <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-medium py-1 px-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center gap-1.5 shadow-lg">
+                            <i class="fa-solid fa-magnifying-glass-plus text-[#10759A]"></i> Ampliar Foto
+                        </div>
+
+                        <div class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md z-20 shadow-sm">
+                            Foto Real del Producto
+                        </div>
+                    </div>
+
+                    <!-- Detalles del Producto -->
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Protección Extrema</span>
+                                <span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2 py-1 rounded-md">Bordes Claros</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-[#0A3A60] transition-colors">Protección 360 Transparente</h3>
+                            <p class="text-slate-500 text-sm">
+                                Diseñado para quienes buscan proteger su celular contra golpes severos sin tapar el color original de su equipo. Sus bordes de silicona premium transparente y esquinas con tecnología Airbag absorben caídas extremas.
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-600 pt-1">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Esquinas con burbujas de aire (Shock Absorption)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Silicona con filtro UV anti-amarilleo</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Biseles superiores para resguardar pantalla</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium">Precio Regular</span>
+                                <span class="text-xl font-extrabold text-slate-950">S/ 45.00</span>
+                            </div>
+                            <button onclick="selectProduct('Protección 360 Transparente', 45)" class="bg-slate-100 hover:bg-[#0A3A60] text-[#0A3A60] hover:text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300">
+                                Seleccionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Interactive Customizer Widget -->
+            <div class="bg-slate-100/80 rounded-2xl p-6 border border-slate-200">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <!-- Left: customizer controls -->
+                    <div class="md:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold text-[#10759A] uppercase tracking-widest block">Simulador Inteligente</span>
+                            <h3 class="text-xl font-extrabold text-slate-900 mt-1">Tu Case en tu modelo Real</h3>
+                            <p class="text-slate-500 text-sm mt-1">Escribe tu modelo o elígelo abajo. ¡El simulador adaptará la cámara física de forma automática con los colores Celvek!</p>
+                        </div>
+
+                        <!-- Real-time model simulator input -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-600 uppercase tracking-wider block">1. Escribe tu modelo de Celular</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                <input type="text" id="sim-phone-model" oninput="detectModelLayout(this.value)" placeholder="Ej. iPhone 15 Pro Max, Samsung S24 Ultra, Xiaomi..." class="w-full pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A3A60] text-sm shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Quick Template Selectors -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">O selecciona un diseño rápido de cámaras:</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="selectCameraLayout('iphone-pro', 'iPhone Pro / Max')" id="tpl-iphone-pro" class="bg-[#0A3A60] text-white text-xs font-semibold px-3 py-2 rounded-lg border border-[#0A3A60] transition-all">
+                                    <i class="fa-solid fa-mobile"></i> iPhone Pro
+                                </button>
+                                <button onclick="selectCameraLayout('iphone-std', 'iPhone Standard')" id="tpl-iphone-std" class="bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                    <i class="fa-solid fa-mobile-screen"></i> iPhone Std
+                                </button>
+                                <button onclick="selectCameraLayout('samsung-ultra', 'Samsung Ultra Series')" id="tpl-samsung-ultra" class="bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i> Samsung Ultra
+                                </button>
+                                <button onclick="selectCameraLayout('android-vertical', 'Android Vertical')" id="tpl-android-vertical" class="bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                    <i class="fa-solid fa-grip-lines-vertical"></i> Android Vertical
+                                </button>
+                                <button onclick="selectCameraLayout('android-circular', 'Android Circular')" id="tpl-android-circular" class="bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                    <i class="fa-solid fa-circle"></i> Módulo Circular
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quality Selection -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">2. Calidad de bordes del Case</label>
+                            <div class="flex gap-3">
+                                <button onclick="setCustomBorder('negro')" id="btn-border-negro" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-[#0A3A60] bg-sky-50/50 text-[#0A3A60] text-sm font-semibold transition-all">
+                                    Normal (Borde Negro)
+                                </button>
+                                <button onclick="setCustomBorder('transparente')" id="btn-border-clear" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 text-sm font-semibold transition-all">
+                                    360 Transparente
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Design Upload & Colors -->
+                        <div class="space-y-3">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">3. Elige tu diseño trasero</label>
+                            
+                            <!-- Custom Image Input -->
+                            <div class="flex items-center justify-center w-full">
+                                <label for="image-upload" class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-300 border-dashed rounded-xl cursor-pointer bg-white hover:bg-slate-50 transition-all p-4">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <i class="fa-solid fa-cloud-arrow-up text-xl text-[#10759A] mb-1"></i>
+                                        <p class="text-xs font-semibold text-slate-700">Haz clic para subir tu foto</p>
+                                        <p class="text-[10px] text-slate-400 mt-0.5">La imagen se adaptará al contorno del celular</p>
+                                    </div>
+                                    <input id="image-upload" type="file" accept="image/*" class="hidden" onchange="previewUserImage(event)" />
+                                </label>
+                            </div>
+
+                            <!-- Solid Color Quick Selectors matching Logo tones -->
+                            <div class="flex items-center gap-2 pt-2">
+                                <span class="text-xs text-slate-500 font-medium">Colores de marca:</span>
+                                <div class="flex gap-2">
+                                    <button onclick="setCaseBackground('#0E3B5D')" class="w-6 h-6 rounded-full bg-[#0E3B5D] border border-slate-300" title="Azul Celvek"></button>
+                                    <button onclick="setCaseBackground('#10759A')" class="w-6 h-6 rounded-full bg-[#10759A] border border-slate-300" title="Azul Acero"></button>
+                                    <button onclick="setCaseBackground('#94A3B8')" class="w-6 h-6 rounded-full bg-[#94A3B8] border border-slate-300" title="Plata Celvek"></button>
+                                    <button onclick="setCaseBackground('#1e293b')" class="w-6 h-6 rounded-full bg-slate-800 border border-slate-300" title="Gris Oscuro"></button>
+                                    <button onclick="setCaseBackground('#c084fc')" class="w-6 h-6 rounded-full bg-purple-400 border border-slate-300" title="Lila"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: interactive mockup visualization with dynamic camera module -->
+                    <div class="md:col-span-5 flex flex-col items-center gap-3">
+                        <div class="relative w-56 h-[400px] rounded-[40px] bg-[#0E3B5D] p-2 shadow-2xl transition-all duration-300" id="phone-mockup-border" style="box-shadow: 0 25px 50px -12px rgba(10, 58, 96, 0.25);">
+                            
+                            <!-- Dynamic Camera Module Container (SVG injected via Javascript) -->
+                            <div id="dynamic-camera-module" class="absolute z-30 transition-all duration-300">
+                                <!-- Default iPhone Pro Camera SVG -->
+                                <svg width="78" height="78" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                                    <rect width="78" height="78" rx="22" fill="#111827" />
+                                    <!-- Lens 1 -->
+                                    <circle cx="26" cy="26" r="14" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+                                    <circle cx="26" cy="26" r="6" fill="#030712"/>
+                                    <circle cx="28" cy="24" r="2" fill="white" opacity="0.4"/>
+                                    <!-- Lens 2 -->
+                                    <circle cx="52" cy="39" r="14" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+                                    <circle cx="52" cy="39" r="6" fill="#030712"/>
+                                    <circle cx="54" cy="37" r="2" fill="white" opacity="0.4"/>
+                                    <!-- Lens 3 -->
+                                    <circle cx="26" cy="52" r="14" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+                                    <circle cx="26" cy="52" r="6" fill="#030712"/>
+                                    <circle cx="28" cy="50" r="2" fill="white" opacity="0.4"/>
+                                    <!-- Flash -->
+                                    <circle cx="52" cy="18" r="4" fill="#e2e8f0"/>
+                                    <!-- Lidar -->
+                                    <circle cx="52" cy="58" r="3" fill="#374151"/>
+                                </svg>
+                            </div>
+
+                            <!-- Case Print Area with brand primary gradient -->
+                            <div id="case-print-area" class="w-full h-full rounded-[34px] overflow-hidden bg-slate-100 flex flex-col justify-end p-6 relative transition-all duration-300 bg-cover bg-center" style="background-image: linear-gradient(135deg, #0E3B5D, #10759A);">
+                                
+                                <!-- Logo overlay to keep branding visible -->
+                                <div class="absolute top-36 left-0 right-0 text-center pointer-events-none opacity-25">
+                                    <span class="font-black text-3xl tracking-widest text-white">CELVEK</span>
+                                </div>
+
+                                <!-- Custom Text Overlay Option -->
+                                <div class="relative z-10 text-center drop-shadow-md">
+                                    <p class="text-white font-extrabold text-sm uppercase tracking-widest" id="preview-model-label">iPhone Pro / Max</p>
+                                    <p class="text-sky-200 text-[10px] uppercase font-bold tracking-wider mt-0.5">Diseño Personalizado</p>
+                                </div>
+                            </div>
+
+                            <!-- Transparent Rim highlight (Only active in 360 mode) -->
+                            <div id="transparent-edge-highlight" class="absolute inset-0 rounded-[40px] border-4 border-white/20 pointer-events-none hidden"></div>
+                        </div>
+                        <span class="text-xs text-slate-500 font-semibold" id="detected-badge"><i class="fa-solid fa-circle-check text-[#10759A]"></i> Modelo: iPhone Pro / Max</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Láminas de Hidrogel -->
+        <section id="hidrogel" class="scroll-mt-24 space-y-8">
+            <div class="text-center md:text-left max-w-2xl">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center justify-center md:justify-start gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-sky-50 text-[#0A3A60] flex items-center justify-center text-sm"><i class="fa-solid fa-shield"></i></span>
+                    Láminas de Hidrogel Premium
+                </h2>
+                <p class="text-slate-500 mt-2 text-sm md:text-base">
+                    Olvídate de los vidrios templados que se rompen al mínimo golpe. El hidrogel es una resina flexible ultra-resistente que absorbe los impactos y se autoregenera.
+                </p>
+            </div>
+
+            <!-- Price Cards Grid -->
+            <div class="grid sm:grid-cols-3 gap-6">
+                
+                <!-- HD Card -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-lg transition-all duration-300 relative flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <!-- Pequeña Foto/Ilustración del Hidrogel HD -->
+                        <div class="w-full h-36 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-sky-100 to-white opacity-40"></div>
+                            <!-- SVG que simula pantalla súper nítida HD con el protector encima -->
+                            <svg width="100" height="120" viewBox="0 0 100 120" fill="none" class="relative z-10 drop-shadow-md">
+                                <rect x="15" y="10" width="70" height="100" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                                <!-- Paisaje ultra HD brillante de fondo -->
+                                <rect x="20" y="15" width="60" height="90" rx="8" fill="url(#hdScreenGrad)" />
+                                <!-- Destello de brillo de alta transparencia -->
+                                <path d="M20 15 L80 75 L80 15 Z" fill="white" opacity="0.15" />
+                                <!-- Línea sutil que muestra la lámina instalándose -->
+                                <line x1="10" y1="50" x2="90" y2="50" stroke="#10759A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <!-- Icono de ojo o brillo HD -->
+                                <circle cx="50" cy="50" r="16" fill="#0A3A60" opacity="0.9" />
+                                <text x="50" y="55" font-family="'Poppins', sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">100%</text>
+                                <text x="50" y="66" font-family="'Poppins', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">NITIDEZ</text>
+                                
+                                <defs>
+                                    <linearGradient id="hdScreenGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#10b981"/>
+                                        <stop offset="50%" stop-color="#06b6d4"/>
+                                        <stop offset="100%" stop-color="#3b82f6"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mt-1">
+                                <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0A3A60] transition-colors">Hidrogel HD</h3>
+                                <span class="text-[10px] bg-blue-50 text-[#0A3A60] font-bold px-2 py-0.5 rounded-full">Invisible</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">Ultra Definición e Invisible</p>
+                        </div>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            Conserva el brillo original de tu pantalla y la nitidez intacta. Es tan transparente que olvidarás que lo tienes puesto.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Precio Final</span>
+                            <span class="text-xl font-black text-slate-950">S/ 20.00</span>
+                        </div>
+                        <button onclick="selectProduct('Lámina Hidrogel HD', 20)" class="w-full bg-slate-100 hover:bg-[#0A3A60] text-[#0A3A60] hover:text-white py-2.5 rounded-xl font-semibold text-xs transition-all duration-300">
+                            Agregar a pedido
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mate Card -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-lg transition-all duration-300 relative flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <!-- Pequeña Foto/Ilustración del Hidrogel Mate -->
+                        <div class="w-full h-36 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-slate-200 to-white opacity-40"></div>
+                            <!-- SVG que simula pantalla mate sedosa libre de huellas -->
+                            <svg width="100" height="120" viewBox="0 0 100 120" fill="none" class="relative z-10 drop-shadow-md">
+                                <rect x="15" y="10" width="70" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                                <!-- Pantalla con un acabado mate opaco suave -->
+                                <rect x="20" y="15" width="60" height="90" rx="8" fill="url(#mateScreenGrad)" />
+                                <!-- Gráfico sutil de control gamer en el fondo del hidrogel -->
+                                <path d="M35 55 L45 55 M40 50 L40 60" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.3" />
+                                <circle cx="62" cy="53" r="3" fill="white" opacity="0.3" />
+                                <circle cx="68" cy="57" r="3" fill="white" opacity="0.3" />
+                                <!-- Icono de Huella dactilar tachada (Anti-huellas) -->
+                                <circle cx="50" cy="80" r="14" fill="#10759A" opacity="0.95" />
+                                <path d="M46 80 C46 76, 54 76, 54 80 M43 83 C43 75, 57 75, 57 83 M48 83 C48 78, 52 78, 52 83" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                <line x1="41" y1="71" x2="59" y2="89" stroke="#ef4444" stroke-width="2" />
+                                
+                                <defs>
+                                    <linearGradient id="mateScreenGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#334155"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mt-1">
+                                <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0A3A60] transition-colors">Hidrogel Mate</h3>
+                                <span class="text-[10px] bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded-full">Gamer</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">Anti-huellas y Anti-reflejos</p>
+                        </div>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            Ideal para exteriores y gamers. Evita que las huellas de tus dedos se queden marcadas y elimina los molestos reflejos del sol.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-[#f1f5f9] flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Precio Final</span>
+                            <span class="text-xl font-black text-slate-950">S/ 25.00</span>
+                        </div>
+                        <button onclick="selectProduct('Lámina Hidrogel Mate', 25)" class="w-full bg-slate-100 hover:bg-[#0A3A60] text-[#0A3A60] hover:text-white py-2.5 rounded-xl font-semibold text-xs transition-all duration-300">
+                            Agregar a pedido
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Anti-espia Card -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-lg transition-all duration-300 relative flex flex-col justify-between group">
+                    <div class="absolute -top-3 right-4 bg-[#10759A] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Más Privacidad</div>
+                    <div class="space-y-4">
+                        <!-- Pequeña Foto/Ilustración del Hidrogel Antiespía -->
+                        <div class="w-full h-36 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-slate-900 to-slate-800 opacity-20"></div>
+                            <!-- SVG que simula el bloqueo de ángulo de privacidad antiespía -->
+                            <svg width="110" height="120" viewBox="0 0 110 120" fill="none" class="relative z-10 drop-shadow-md">
+                                <!-- Celular visto en diagonal -->
+                                <g transform="rotate(-10 55 60)">
+                                    <rect x="25" y="10" width="60" height="100" rx="12" fill="#020617" stroke="#334155" stroke-width="2"/>
+                                    <!-- Degradado que oscurece los bordes laterales del teléfono simulando el filtro -->
+                                    <rect x="29" y="14" width="52" height="92" rx="8" fill="url(#spyScreenGrad)" />
+                                    <!-- Icono del candado / seguridad de chat -->
+                                    <rect x="49" y="52" width="12" height="10" rx="2" fill="#ef4444" />
+                                    <path d="M52 52 V48 C52 45, 58 45, 58 48 V52" stroke="#ef4444" stroke-width="2" fill="none" />
+                                </g>
+                                <!-- Flechas de vista bloqueada en los costados -->
+                                <path d="M15 50 L25 45 L25 55 Z" fill="#94a3b8" />
+                                <text x="12" y="38" font-family="'Poppins', sans-serif" font-size="7" font-weight="bold" fill="#64748b">30° OSCURO</text>
+                                <path d="M95 50 L85 45 L85 55 Z" fill="#94a3b8" />
+                                <text x="98" y="38" font-family="'Poppins', sans-serif" font-size="7" font-weight="bold" fill="#64748b" text-anchor="end">30° OSCURO</text>
+
+                                <defs>
+                                    <linearGradient id="spyScreenGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#000000" />
+                                        <stop offset="35%" stop-color="#1e293b" />
+                                        <stop offset="50%" stop-color="#0284c7" />
+                                        <stop offset="65%" stop-color="#1e293b" />
+                                        <stop offset="100%" stop-color="#000000" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mt-1">
+                                <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0A3A60] transition-colors">Hidrogel Antiespía</h3>
+                                <span class="text-[10px] bg-sky-50 text-[#10759A] font-bold px-2 py-0.5 rounded-full">Privacidad</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">Protege tus miradas ajenas</p>
+                        </div>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            A partir de un ángulo de 30° la pantalla se oscurece por completo. Tus chats, contraseñas y cuentas bancarias estarán seguros de miradas indiscretas.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-slate-400 font-medium">Precio Final</span>
+                            <span class="text-xl font-black text-slate-950">S/ 35.00</span>
+                        </div>
+                        <button onclick="selectProduct('Lámina Hidrogel Antiespía', 35)" class="w-full bg-slate-100 hover:bg-[#0A3A60] text-[#0A3A60] hover:text-white py-2.5 rounded-xl font-semibold text-xs transition-all duration-300">
+                            Agregar a pedido
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Physical Store Section -->
+        <section class="bg-gradient-to-r from-slate-100 to-sky-50 rounded-3xl p-6 sm:p-8 border border-[#10759A]/20 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-3 flex-1">
+                <span class="bg-sky-100 text-[#0A3A60] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-store"></i> Tienda Física
+                </span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-[#0E3B5D]">¿Prefieres visitarnos en persona?</h3>
+                <p class="text-slate-600 text-sm">
+                    Ven a probar la calidad de nuestros cases personalizados y llévate tu lámina de hidrogel instalada profesionalmente por nuestros expertos al instante.
+                </p>
+                <div class="space-y-1 text-sm text-slate-700 pt-2">
+                    <p class="flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-[#10759A] text-base"></i>
+                        <span><strong>Calle Zela 815</strong> - Galería Heroica Plaza, Tacna, Perú</span>
+                    </p>
+                    <p class="flex items-center gap-2 pl-5">
+                        <i class="fa-solid fa-door-open text-[#10759A] text-xs"></i>
+                        <span><strong>Interior A-13</strong> (Primer nivel)</span>
+                    </p>
+                </div>
+            </div>
+            <div class="w-full md:w-auto">
+                <a href="https://maps.google.com/?q=Calle+Zela+815,+Tacna" target="_blank" class="w-full md:w-auto bg-white hover:bg-[#0A3A60] hover:text-white text-slate-800 border border-slate-200 shadow-sm py-3.5 px-6 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-map-location-dot text-[#10759A] group-hover:text-white"></i>
+                    Ver Ubicación en Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- Dynamic Order Creator Section -->
+        <section id="cotizador" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden">
+                <div class="grid md:grid-cols-2">
+                    
+                    <!-- Form Side -->
+                    <div class="p-8 md:p-10 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold text-[#10759A] uppercase tracking-wider block">Realiza tu Compra</span>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Arma tu Pedido Directo</h2>
+                            <p class="text-slate-500 text-sm mt-1">Completa los campos e indica qué deseas agregar para calcular tu total y coordinar la entrega por WhatsApp.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Model Name input -->
+                            <div class="space-y-1.5">
+                                <label for="phone-model" class="text-xs font-bold text-slate-700 uppercase">¿Qué modelo de celular tienes?</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-mobile"></i></span>
+                                    <input type="text" id="phone-model" oninput="syncSimModel(this.value)" placeholder="Ej. iPhone 13, Xiaomi Redmi Note 11, S23 Ultra" class="w-full pl-9 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A3A60] text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Case Selection dropdown -->
+                            <div class="space-y-1.5">
+                                <label for="case-select" class="text-xs font-bold text-slate-700 uppercase">¿Deseas agregar Case Personalizado?</label>
+                                <select id="case-select" onchange="updateTotal()" class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A3A60] text-sm">
+                                    <option value="" data-price="0">-- Ninguno --</option>
+                                    <option value="Case Normal - Borde Negro" data-price="35">Case Normal - Borde Negro (S/ 35.00)</option>
+                                    <option value="Protección 360 Transparente" data-price="45">Protección 360 Transparente (S/ 45.00)</option>
+                                </select>
+                            </div>
+
+                            <!-- Hidrogel Selection dropdown -->
+                            <div class="space-y-1.5">
+                                <label for="hydrogel-select" class="text-xs font-bold text-slate-700 uppercase">¿Deseas agregar Hidrogel?</label>
+                                <select id="hydrogel-select" onchange="updateTotal()" class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A3A60] text-sm">
+                                    <option value="" data-price="0">-- Ninguno --</option>
+                                    <option value="Lámina Hidrogel HD" data-price="20">Hidrogel HD - Alta Claridad (S/ 20.00)</option>
+                                    <option value="Lámina Hidrogel Mate" data-price="25">Hidrogel Mate - Gamer / Opaco (S/ 25.00)</option>
+                                    <option value="Lámina Hidrogel Antiespía" data-price="35">Hidrogel Antiespía - Privacidad (S/ 35.00)</option>
+                                </select>
+                            </div>
+
+                            <!-- Additional notes -->
+                            <div class="space-y-1.5">
+                                <label for="order-notes" class="text-xs font-bold text-slate-700 uppercase">¿Algún diseño o detalle en especial?</label>
+                                <textarea id="order-notes" rows="2" placeholder="Ej: Quiero una foto con mi perrito, diseño estilo anime, etc." class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A3A60] text-sm resize-none"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total / Summary Side with brand deep blue -->
+                    <div class="bg-[#051C2E] p-8 md:p-10 text-white flex flex-col justify-between relative">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(16,117,154,0.15),transparent_45%)]"></div>
+                        
+                        <div class="relative z-10 space-y-6">
+                            <h3 class="text-lg font-bold border-b border-slate-800 pb-4">Resumen del Pedido</h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex justify-between text-sm text-slate-400">
+                                    <span>Case Elegido:</span>
+                                    <span id="summary-case" class="text-white font-medium">Ninguno</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-slate-400">
+                                    <span>Lámina Hidrogel:</span>
+                                    <span id="summary-hydrogel" class="text-white font-medium">Ninguno</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-slate-400">
+                                    <span>Modelo de Celular:</span>
+                                    <span id="summary-model" class="text-white font-medium">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 pt-8 border-t border-slate-800 mt-8 space-y-6">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-slate-400 font-bold uppercase tracking-wider text-xs">Total Estimado</span>
+                                <span class="text-4xl font-extrabold text-sky-400" id="summary-total">S/ 0.00</span>
+                            </div>
+
+                            <!-- Error feedback container -->
+                            <div id="error-message" class="hidden bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs p-3 rounded-lg flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>Por favor, especifica el modelo de tu celular.</span>
+                            </div>
+
+                            <button onclick="sendOrder()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all duration-300 shadow-lg shadow-emerald-950/50">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar Pedido por WhatsApp</span>
+                            </button>
+                            <p class="text-[10px] text-slate-400 text-center">Nos contactaremos contigo de inmediato para que nos envíes tu foto y coordinar la entrega.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-8 text-center text-slate-500 text-xs">
+        <div class="max-w-6xl mx-auto px-4 space-y-4">
+            
+            <div class="flex flex-col items-center gap-1 justify-center">
+                <div class="w-10 h-10 flex items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-1 mb-1">
+                    <img id="brand-logo-img-footer" src="CELVEK LOGO.jpg" alt="Logo Footer" class="max-h-full max-w-full object-contain hidden" onerror="this.style.display='none';">
+                </div>
+                <span class="font-extrabold text-lg tracking-wider text-[#0E3B5D]">CELVEK</span>
+                <span class="text-[8px] text-[#10759A] font-bold uppercase tracking-[0.18em]">Personaliza, Protege, Conecta</span>
+            </div>
+            
+            <!-- Address in Footer -->
+            <p class="flex flex-col sm:flex-row justify-center items-center gap-2 text-slate-600 font-medium text-xs">
+                <span><i class="fa-solid fa-location-dot text-[#10759A] text-sm"></i> Calle Zela 815</span>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <span>Galería Heroica Plaza, Interior A-13</span>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <span>Tacna, Perú</span>
+            </p>
+
+            <p>Especialistas en Fundas Personalizadas, Accesorios e Hidrogel de Máxima Resistencia.</p>
+            <div class="flex justify-center gap-4 text-slate-400 text-base">
+                <i class="fa-brands fa-instagram hover:text-[#0A3A60] cursor-pointer"></i>
+                <i class="fa-brands fa-facebook hover:text-[#0A3A60] cursor-pointer"></i>
+                <i class="fa-brands fa-tiktok hover:text-[#0A3A60] cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante para reabrir panel de control (Solo visible en modo preview/diseño) -->
+    <button onclick="toggleAdminPanel()" id="admin-gear-btn" class="fixed bottom-4 left-4 bg-slate-950 text-white p-3.5 rounded-full shadow-lg hover:bg-slate-800 z-[9998] border border-slate-700/50 transition-all flex items-center justify-center" title="Configurar fotos del catálogo">
+        <i class="fa-solid fa-gears text-lg animate-pulse text-amber-400"></i>
+    </button>
+
+    <!-- Image Lightbox Modal Component (Premium Feature) -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[1000] hidden flex flex-col justify-center items-center p-4 transition-all duration-300">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-slate-300 text-3xl transition-colors p-2 focus:outline-none">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-xl w-full flex flex-col items-center gap-4">
+            <div class="relative w-full max-h-[75vh] flex justify-center items-center">
+                <img id="lightbox-img" src="" alt="Ampliación de Producto" class="max-h-[75vh] max-w-full rounded-2xl object-contain shadow-2xl border border-white/10">
+            </div>
+            <div class="text-center">
+                <h4 id="lightbox-title" class="text-white font-bold text-lg"></h4>
+                <p class="text-slate-400 text-xs mt-1">Calidad de acabado físico oficial por Celvek</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        let currentBorderQuality = 'negro'; 
+        let currentLayoutType = 'iphone-pro';
+
+        const cameraSVGs = {
+            'iphone-pro': `
+                <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                    <rect width="84" height="84" rx="24" fill="#0f172a" />
+                    <circle cx="28" cy="28" r="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <circle cx="28" cy="28" r="6" fill="#020617"/>
+                    <circle cx="30" cy="26" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="56" cy="42" r="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <circle cx="56" cy="42" r="6" fill="#020617"/>
+                    <circle cx="58" cy="40" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="28" cy="56" r="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <circle cx="28" cy="56" r="6" fill="#020617"/>
+                    <circle cx="30" cy="54" r="2" fill="white" opacity="0.4"/>
+                    <circle cx="56" cy="20" r="4.5" fill="#f8fafc"/>
+                    <circle cx="56" cy="62" r="3.5" fill="#334155"/>
+                </svg>
+            `,
+            'iphone-std': `
+                <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                    <rect width="72" height="72" rx="20" fill="#0f172a" />
+                    <circle cx="24" cy="24" r="13" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="5" fill="#020617"/>
+                    <circle cx="26" cy="22" r="1.5" fill="white" opacity="0.4"/>
+                    <circle cx="48" cy="48" r="13" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <circle cx="48" cy="48" r="5" fill="#020617"/>
+                    <circle cx="50" cy="46" r="1.5" fill="white" opacity="0.4"/>
+                    <circle cx="48" cy="22" r="4" fill="#f8fafc"/>
+                    <circle cx="24" cy="48" r="2" fill="#334155"/>
+                </svg>
+            `,
+            'samsung-ultra': `
+                <svg width="74" height="130" viewBox="0 0 74 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-sm">
+                    <circle cx="20" cy="22" r="13" fill="#020617" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="20" cy="22" r="7" fill="#000" stroke="#1e293b" stroke-width="1.5"/>
+                    <circle cx="20" cy="58" r="13" fill="#020617" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="20" cy="58" r="7" fill="#000" stroke="#1e293b" stroke-width="1.5"/>
+                    <circle cx="20" cy="94" r="13" fill="#020617" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="20" cy="94" r="5" fill="#000"/>
+                    <circle cx="50" cy="22" r="6" fill="#f8fafc" /> 
+                    <circle cx="50" cy="58" r="8" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+                    <circle cx="50" cy="58" r="4" fill="#000"/>
+                </svg>
+            `,
+            'android-vertical': `
+                <svg width="34" height="106" viewBox="0 0 34 106" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                    <rect width="34" height="106" rx="14" fill="#0f172a" />
+                    <circle cx="17" cy="20" r="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                    <circle cx="17" cy="20" r="4" fill="#020617"/>
+                    <circle cx="17" cy="48" r="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                    <circle cx="17" cy="48" r="4" fill="#020617"/>
+                    <circle cx="17" cy="76" r="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                    <circle cx="17" cy="76" r="3" fill="#020617"/>
+                    <circle cx="17" cy="95" r="2" fill="#f8fafc"/>
+                </svg>
+            `,
+            'android-circular': `
+                <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                    <circle cx="43" cy="43" r="43" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                    <circle cx="43" cy="43" r="35" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+                    <circle cx="43" cy="23" r="7" fill="#020617"/>
+                    <circle cx="23" cy="43" r="7" fill="#020617"/>
+                    <circle cx="63" cy="43" r="7" fill="#020617"/>
+                    <circle cx="43" cy="63" r="7" fill="#020617"/>
+                    <circle cx="43" cy="43" r="4" fill="#475569"/>
+                    <circle cx="57" cy="29" r="2.5" fill="#f8fafc"/>
+                </svg>
+            `
+        };
+
+        // Setup DOM event listeners on load
+        window.onload = function() {
+            // Setup mobile model real-time synchronization in order summary
+            const modelInput = document.getElementById('phone-model');
+            modelInput.addEventListener('input', function() {
+                const val = modelInput.value.trim();
+                document.getElementById('summary-model').innerText = val ? val : '-';
+                const simInput = document.getElementById('sim-phone-model');
+                simInput.value = val;
+                detectModelLayout(val);
+            });
+            
+            // Set initial dynamic camera position
+            setCameraPlacement('iphone-pro');
+
+            // Cargar automáticamente imágenes guardadas en memoria previa de sesión
+            loadSavedAssets();
+        };
+
+        // --- SISTEMA INTELIGENTE DE CARGA LOCAL PARA VISTA PREVIA ---
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-config-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function uploadAdminAsset(event, type) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Data = e.target.result;
+                    applyAssetToDOM(type, base64Data);
+                    
+                    // Almacenar en la memoria de sesión del navegador para evitar perder los cambios al editar el código
+                    try {
+                        localStorage.setItem('celvek_local_' + type, base64Data);
+                    } catch (err) {
+                        console.warn("Imagen pesada, mostrándola solo en esta pestaña.");
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function applyAssetToDOM(type, data) {
+            if (type === 'logo') {
+                const imgHeader = document.getElementById('brand-logo-img');
+                const imgFooter = document.getElementById('brand-logo-img-footer');
+                if (imgHeader) {
+                    imgHeader.src = data;
+                    imgHeader.classList.remove('opacity-0');
+                }
+                if (imgFooter) {
+                    imgFooter.src = data;
+                    imgFooter.classList.remove('hidden');
+                }
+                const fallback = document.getElementById('logo-svg-fallback');
+                if (fallback) fallback.classList.add('hidden');
+            } else if (type === 'negro') {
+                const imgNegro = document.getElementById('real-img-negro');
+                if (imgNegro) {
+                    imgNegro.src = data;
+                    imgNegro.classList.remove('opacity-0');
+                    imgNegro.style.display = 'block';
+                }
+                const fallbackNegro = document.getElementById('fallback-negro');
+                if (fallbackNegro) fallbackNegro.classList.add('hidden');
+            } else if (type === 'clear') {
+                const imgClear = document.getElementById('real-img-clear');
+                if (imgClear) {
+                    imgClear.src = data;
+                    imgClear.classList.remove('opacity-0');
+                    imgClear.style.display = 'block';
+                }
+                const fallbackClear = document.getElementById('fallback-clear');
+                if (fallbackClear) fallbackClear.classList.add('hidden');
+            }
+        }
+
+        function loadSavedAssets() {
+            const logo = localStorage.getItem('celvek_local_logo');
+            const negro = localStorage.getItem('celvek_local_negro');
+            const clear = localStorage.getItem('celvek_local_clear');
+
+            if (logo) applyAssetToDOM('logo', logo);
+            if (negro) applyAssetToDOM('negro', negro);
+            if (clear) applyAssetToDOM('clear', clear);
+        }
+
+        // --- SISTEMA DEL SIMULADOR INTERACTIVO ---
+        function syncSimModel(val) {
+            document.getElementById('sim-phone-model').value = val;
+            document.getElementById('summary-model').innerText = val ? val : '-';
+            detectModelLayout(val);
+        }
+
+        function detectModelLayout(text) {
+            const val = text.toLowerCase().trim();
+            let layout = 'android-vertical'; 
+            let label = text || 'Modelo Genérico';
+
+            if (val.includes('iphone')) {
+                if (val.includes('pro') || val.includes('max')) {
+                    layout = 'iphone-pro';
+                    label = text ? text : 'iPhone Pro / Max';
+                } else {
+                    layout = 'iphone-std';
+                    label = text ? text : 'iPhone Standard';
+                }
+            } else if (val.includes('ultra') || val.includes('s24 u') || val.includes('s23 u') || val.includes('s22 u')) {
+                layout = 'samsung-ultra';
+                label = text ? text : 'Samsung Ultra Series';
+            } else if (val.includes('redmi') || val.includes('poco') || val.includes('xiaomi') || val.includes('mate') || val.includes('circular') || val.includes('honor')) {
+                if (val.includes('poco x') || val.includes('ultra') || val.includes('13 ultra') || val.includes('14 ultra') || val.includes('circular')) {
+                    layout = 'android-circular';
+                    label = text ? text : 'Android Circular';
+                } else {
+                    layout = 'android-vertical';
+                    label = text ? text : 'Android Vertical';
+                }
+            } else if (val.includes('samsung') || val.includes('motorola') || val.includes('huawei') || val.includes('lg')) {
+                layout = 'android-vertical';
+                label = text ? text : 'Android Vertical';
+            }
+
+            applyCameraLayout(layout, label, false);
+        }
+
+        function selectCameraLayout(layout, label) {
+            document.getElementById('sim-phone-model').value = label;
+            document.getElementById('phone-model').value = label;
+            document.getElementById('summary-model').innerText = label;
+            applyCameraLayout(layout, label, true);
+        }
+
+        function applyCameraLayout(layout, label, clearCustomClass = true) {
+            currentLayoutType = layout;
+            const camContainer = document.getElementById('dynamic-camera-module');
+            camContainer.innerHTML = cameraSVGs[layout];
+            setCameraPlacement(layout);
+
+            document.getElementById('preview-model-label').innerText = label;
+            document.getElementById('detected-badge').innerHTML = `<i class="fa-solid fa-circle-check text-[#10759A]"></i> Modelo: ${label}`;
+
+            const templates = ['iphone-pro', 'iphone-std', 'samsung-ultra', 'android-vertical', 'android-circular'];
+            templates.forEach(t => {
+                const btn = document.getElementById(`tpl-${t}`);
+                if (t === layout) {
+                    btn.className = "bg-[#0A3A60] text-white text-xs font-semibold px-3 py-2 rounded-lg border border-[#0A3A60] transition-all";
+                } else {
+                    btn.className = "bg-white text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 transition-all";
+                }
+            });
+        }
+
+        function setCameraPlacement(layout) {
+            const camContainer = document.getElementById('dynamic-camera-module');
+            camContainer.style.top = "";
+            camContainer.style.left = "";
+            camContainer.style.right = "";
+            camContainer.style.transform = "";
+
+            if (layout === 'android-circular') {
+                camContainer.style.top = "28px";
+                camContainer.style.left = "50%";
+                camContainer.style.transform = "translateX(-50%)";
+            } else if (layout === 'samsung-ultra') {
+                camContainer.style.top = "20px";
+                camContainer.style.left = "18px";
+            } else if (layout === 'android-vertical') {
+                camContainer.style.top = "24px";
+                camContainer.style.left = "22px";
+            } else {
+                camContainer.style.top = "20px";
+                camContainer.style.left = "20px";
+            }
+        }
+
+        function setCustomBorder(type) {
+            currentBorderQuality = type;
+            const mockup = document.getElementById('phone-mockup-border');
+            const clearHighlight = document.getElementById('transparent-edge-highlight');
+            
+            const btnNegro = document.getElementById('btn-border-negro');
+            const btnClear = document.getElementById('btn-border-clear');
+
+            if (type === 'negro') {
+                mockup.style.backgroundColor = '#0f172a'; 
+                mockup.style.borderColor = 'transparent';
+                clearHighlight.classList.add('hidden');
+                
+                btnNegro.className = "flex-1 py-2.5 px-4 rounded-xl border-2 border-[#0A3A60] bg-sky-50/50 text-[#0A3A60] text-sm font-semibold transition-all";
+                btnClear.className = "flex-1 py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 text-sm font-semibold transition-all";
+            } else {
+                mockup.style.backgroundColor = '#f8fafc'; 
+                mockup.style.border = '2px solid rgba(148, 163, 184, 0.2)';
+                clearHighlight.classList.remove('hidden');
+
+                btnClear.className = "flex-1 py-2.5 px-4 rounded-xl border-2 border-[#0A3A60] bg-sky-50/50 text-[#0A3A60] text-sm font-semibold transition-all";
+                btnNegro.className = "flex-1 py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 text-sm font-semibold transition-all";
+            }
+        }
+
+        function setCaseBackground(colorCode) {
+            const printArea = document.getElementById('case-print-area');
+            printArea.style.backgroundImage = 'none';
+            printArea.style.backgroundColor = colorCode;
+        }
+
+        function previewUserImage(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const printArea = document.getElementById('case-print-area');
+                    printArea.style.backgroundImage = `url('${e.target.result}')`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function selectProduct(productName, price) {
+            if (productName.includes('Case')) {
+                const selector = document.getElementById('case-select');
+                selector.value = productName;
+            } else if (productName.includes('Hidrogel')) {
+                const selector = document.getElementById('hydrogel-select');
+                selector.value = productName;
+            }
+            updateTotal();
+            document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateTotal() {
+            const caseSelect = document.getElementById('case-select');
+            const hydroSelect = document.getElementById('hydrogel-select');
+
+            const selectedCaseOpt = caseSelect.options[caseSelect.selectedIndex];
+            const selectedHydroOpt = hydroSelect.options[hydroSelect.selectedIndex];
+
+            const casePrice = parseFloat(selectedCaseOpt.getAttribute('data-price')) || 0;
+            const hydroPrice = parseFloat(selectedHydroOpt.getAttribute('data-price')) || 0;
+
+            const total = casePrice + hydroPrice;
+
+            document.getElementById('summary-case').innerText = caseSelect.value ? caseSelect.value : "Ninguno";
+            document.getElementById('summary-hydrogel').innerText = hydroSelect.value ? hydroSelect.value : "Ninguno";
+            document.getElementById('summary-total').innerText = `S/ ${total.toFixed(2)}`;
+            
+            document.getElementById('error-message').classList.add('hidden');
+        }
+
+        function sendOrder() {
+            const model = document.getElementById('phone-model').value.trim();
+            const caseSelect = document.getElementById('case-select').value;
+            const hydroSelect = document.getElementById('hydrogel-select').value;
+            const notes = document.getElementById('order-notes').value.trim();
+
+            const casePrice = parseFloat(document.getElementById('case-select').options[document.getElementById('case-select').selectedIndex].getAttribute('data-price')) || 0;
+            const hydroPrice = parseFloat(document.getElementById('hydrogel-select').options[document.getElementById('hydrogel-select').selectedIndex].getAttribute('data-price')) || 0;
+            const total = casePrice + hydroPrice;
+
+            if (!model) {
+                const errorBox = document.getElementById('error-message');
+                errorBox.classList.remove('hidden');
+                document.getElementById('phone-model').focus();
+                return;
+            } else {
+                document.getElementById('error-message').classList.add('hidden');
+            }
+
+            if (!caseSelect && !hydroSelect) {
+                alertCustom("Por favor, selecciona al menos un producto (Case o Lámina Hidrogel) para procesar el pedido.");
+                return;
+            }
+
+            let message = `¡Hola *Celvek*! 👋 Me gustaría hacer una consulta/pedido desde el Catálogo Digital:\n\n`;
+            message += `📱 *Modelo de Celular:* ${model}\n`;
+            
+            if (caseSelect) {
+                message += `🖼️ *Case Personalizado:* ${caseSelect} (S/ ${casePrice.toFixed(2)})\n`;
+            }
+            if (hydroSelect) {
+                message += `🛡️ *Hidrogel:* ${hydroSelect} (S/ ${hydroPrice.toFixed(2)})\n`;
+            }
+            if (notes) {
+                message += `📝 *Detalles/Diseño:* ${notes}\n`;
+            }
+
+            message += `\n💰 *Total Estimado:* S/ ${total.toFixed(2)}\n\n`;
+            message += `_Quedo atento para coordinar el diseño y la entrega. ¡Gracias!_`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = "51982203819";
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function alertCustom(msg) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = "fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-[9999] transition-all";
+            alertDiv.innerHTML = `
+                <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl scale-100 transition-all">
+                    <i class="fa-solid fa-circle-exclamation text-amber-500 text-5xl"></i>
+                    <h4 class="font-bold text-lg text-slate-950">Aviso importante</h4>
+                    <p class="text-sm text-slate-500">${msg}</p>
+                    <button id="close-custom-alert" class="w-full bg-[#0A3A60] hover:bg-[#0E4A7A] text-white font-bold py-3 rounded-xl transition-all">
+                        Entendido
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(alertDiv);
+            document.getElementById('close-custom-alert').onclick = function() {
+                alertDiv.remove();
+            }
+        }
+
+        // Lightbox Modal para ampliar fotos reales cargadas
+        function openLightbox(imgSrc, title) {
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-img');
+            const modalTitle = document.getElementById('lightbox-title');
+
+            modalImg.src = imgSrc;
+            modalTitle.innerText = title;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
